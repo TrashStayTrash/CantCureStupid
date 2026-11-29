@@ -52,10 +52,13 @@ pub fn run() {
             api::chess_api::fetch_player_stats,
             sync::settings_store::save_username,
             sync::game_sync::sync_player_games,
+            sync::opening_refresh::refresh_undefined_openings,
             sync::color_stats::fetch_color_stats,
             sync::daily_results::fetch_daily_results,
             sync::preferred_opening::fetch_preferred_opening,
+            updater::check_update::check_for_update,
             updater::download_update::download_update,
+            updater::cancel_update_download::cancel_update_download,
             updater::install_update::install_update_and_restart
         ])
         .run(tauri::generate_context!())

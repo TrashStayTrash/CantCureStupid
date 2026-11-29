@@ -3,10 +3,11 @@ use tauri::{AppHandle, State};
 use crate::error::AppError;
 use crate::updater::pending_update::PendingUpdate;
 
-/// Installs the downloaded update then restarts the app.
+/// Installs the downloaded update then restarts the app. A failure is returned and the app keeps its version.
 /// On Windows the installer closes the app itself and starts the new version.
+/// Async so the command does not run on the main thread: the "Installing" card can still be drawn.
 #[tauri::command]
-pub fn install_update_and_restart(
+pub async fn install_update_and_restart(
     app: AppHandle,
     pending_update: State<'_, PendingUpdate>,
 ) -> Result<(), AppError> {

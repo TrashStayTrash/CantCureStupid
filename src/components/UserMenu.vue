@@ -2,6 +2,7 @@
 import { quitApp } from "../api/appWindow";
 
 defineProps<{ username: string }>();
+defineEmits<{ refreshOpenings: [] }>();
 </script>
 
 <template>
@@ -14,6 +15,7 @@ defineProps<{ username: string }>();
         <v-list-item-title>{{ username }}</v-list-item-title>
       </v-list-item>
       <v-divider />
+      <v-list-item prepend-icon="mdi-refresh" title="Refresh openings" @click="$emit('refreshOpenings')" />
       <v-list-item prepend-icon="mdi-logout" title="Quit" @click="quitApp" />
     </v-list>
   </v-menu>

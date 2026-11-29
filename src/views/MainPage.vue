@@ -47,7 +47,7 @@ onMounted(async () => {
 <template>
   <v-main class="main-page">
     <div class="avatar-menu">
-      <UserMenu :username="app.username" />
+      <UserMenu :username="app.username" @refresh-openings="app.refreshOpenings" />
     </div>
 
     <v-container fluid class="main-content d-flex flex-column ga-6">

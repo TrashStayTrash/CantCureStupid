@@ -19,6 +19,13 @@ onMounted(() => {
   <v-app>
     <MainPage v-if="app.username" />
     <StartPage v-else-if="app.settingsLoaded" />
-    <UpdateDialog :status="update.status" :percent="update.percent" @restart="update.restartToUpdate" />
+    <UpdateDialog
+      :status="update.status"
+      :percent="update.percent"
+      :version="update.availableVersion"
+      :error-message="update.errorMessage"
+      @install="update.downloadAndInstall"
+      @skip="update.skipUpdate"
+    />
   </v-app>
 </template>

@@ -14,6 +14,11 @@ export function syncPlayerGames(fullHistory = false): Promise<number> {
   return invoke("sync_player_games", { fullHistory });
 }
 
+/** Fetches again every month from the oldest to the newest game saved without opening and sets it; resolves the number of games updated. */
+export function refreshUndefinedOpenings(): Promise<number> {
+  return invoke("refresh_undefined_openings");
+}
+
 /** Games, wins and accuracy by color of every game type and of all of them (`All`), read from the local tables. */
 export function fetchColorStats(): Promise<ColorStats[]> {
   return invoke("fetch_color_stats");

@@ -18,6 +18,8 @@ pub struct ParsedGame {
     pub date: String,
     /// Opening name found in `eco` that is not in the `Opening` enum yet: (name, game url).
     pub unknown_opening: Option<(String, String)>,
+    /// `eco` value that gives no opening name (`none` when the field is absent) and the game url.
+    pub eco_without_opening: Option<(String, String)>,
 }
 
 /// Chess.com `result` values of a drawn game. Draws are not saved: the `win` column is a boolean.
@@ -66,17 +68,26 @@ fn parse_game(game: &Value, username: &str) -> Option<ParsedGame> {
         return None;
     }
 
-    let (opening, unknown_opening) = match game["eco"].as_str().and_then(opening_name_from_eco_url)
-    {
-        Some(opening_name) => match Opening::from_slug(&opening_name) {
-            Some(opening) => (opening, None),
+    let eco_text = game["eco"].as_str();
+    let (opening, unknown_opening, eco_without_opening) =
+        match eco_text.and_then(opening_name_from_eco_url) {
+            Some(opening_name) => match Opening::from_slug(&opening_name) {
+                Some(opening) => (opening, None, None),
+                None => (
+                    Opening::Undefined,
+                    Some((opening_name, game_url.to_string())),
+                    None,
+                ),
+            },
             None => (
                 Opening::Undefined,
-                Some((opening_name, game_url.to_string())),
+                None,
+                Some((
+                    eco_text.unwrap_or("none").to_string(),
+                    game_url.to_string(),
+                )),
             ),
-        },
-        None => (Opening::Undefined, None),
-    };
+        };
 
     Some(ParsedGame {
         game_type,
@@ -89,5 +100,6 @@ fn parse_game(game: &Value, username: &str) -> Option<ParsedGame> {
         opening,
         date: day_text_from_unix_seconds(game["end_time"].as_i64()?),
         unknown_opening,
+        eco_without_opening,
     })
 }

@@ -69,6 +69,7 @@ pub enum Opening {
     KingsPawnOpeningKingsKnightKonstantinopolskyVariation = 47,
     KingsPawnOpeningKingsKnightVariation = 48,
     KingsPawnOpeningLeonardisVariation = 49,
+    KingsPawnOpeningTortoiseOpening = 115,
     MiesesOpening = 50,
     ModernDefenseWith1D4 = 51,
     ModernDefenseWith1E4 = 52,
@@ -87,6 +88,7 @@ pub enum Opening {
     PircDefenseMaroczyDefense = 65,
     PircDefenseModernDefenseGellerSystem = 66,
     QueensGambitAccepted = 67,
+    QueensGambitDeclinedChigorinExchangeVariation = 114,
     QueensGambitDeclinedChigorinMainLine = 68,
     QueensPawnOpening = 69,
     QueensPawnOpeningAcceleratedLondonSystem = 70,
@@ -112,9 +114,12 @@ pub enum Opening {
     ScotchGame = 90,
     SicilianDefense = 91,
     SicilianDefenseBowdlerAttack = 92,
+    SicilianDefenseCowboyAttack = 112,
     SicilianDefenseOpenAcceleratedDragonModernVariation = 109,
     SicilianDefenseSmithMorraGambit = 93,
+    SlavDefense = 111,
     SlavDefenseModernBishopsGame = 94,
+    SlavDefenseModernLine = 113,
     ThreeKnightsOpening = 95,
     VanGeetOpening = 96,
     VanGeetOpeningReversedNimzowitschNapoleonAttack = 97,
@@ -131,7 +136,7 @@ pub enum Opening {
 
 impl Opening {
     /// Every member, in declaration order.
-    pub const ALL: [Opening; 111] = [
+    pub const ALL: [Opening; 116] = [
         Opening::Undefined,
         Opening::AlekhinesDefense,
         Opening::AlekhinesDefenseMaroczyVariation,
@@ -185,6 +190,7 @@ impl Opening {
         Opening::KingsPawnOpeningKingsKnightKonstantinopolskyVariation,
         Opening::KingsPawnOpeningKingsKnightVariation,
         Opening::KingsPawnOpeningLeonardisVariation,
+        Opening::KingsPawnOpeningTortoiseOpening,
         Opening::MiesesOpening,
         Opening::ModernDefenseWith1D4,
         Opening::ModernDefenseWith1E4,
@@ -203,6 +209,7 @@ impl Opening {
         Opening::PircDefenseMaroczyDefense,
         Opening::PircDefenseModernDefenseGellerSystem,
         Opening::QueensGambitAccepted,
+        Opening::QueensGambitDeclinedChigorinExchangeVariation,
         Opening::QueensGambitDeclinedChigorinMainLine,
         Opening::QueensPawnOpening,
         Opening::QueensPawnOpeningAcceleratedLondonSystem,
@@ -228,9 +235,12 @@ impl Opening {
         Opening::ScotchGame,
         Opening::SicilianDefense,
         Opening::SicilianDefenseBowdlerAttack,
+        Opening::SicilianDefenseCowboyAttack,
         Opening::SicilianDefenseOpenAcceleratedDragonModernVariation,
         Opening::SicilianDefenseSmithMorraGambit,
+        Opening::SlavDefense,
         Opening::SlavDefenseModernBishopsGame,
+        Opening::SlavDefenseModernLine,
         Opening::ThreeKnightsOpening,
         Opening::VanGeetOpening,
         Opening::VanGeetOpeningReversedNimzowitschNapoleonAttack,
@@ -328,6 +338,7 @@ impl Opening {
             }
             Opening::KingsPawnOpeningKingsKnightVariation => "KingsPawnOpeningKingsKnightVariation",
             Opening::KingsPawnOpeningLeonardisVariation => "KingsPawnOpeningLeonardisVariation",
+            Opening::KingsPawnOpeningTortoiseOpening => "KingsPawnOpeningTortoiseOpening",
             Opening::MiesesOpening => "MiesesOpening",
             Opening::ModernDefenseWith1D4 => "ModernDefenseWith1D4",
             Opening::ModernDefenseWith1E4 => "ModernDefenseWith1E4",
@@ -350,6 +361,9 @@ impl Opening {
             Opening::PircDefenseMaroczyDefense => "PircDefenseMaroczyDefense",
             Opening::PircDefenseModernDefenseGellerSystem => "PircDefenseModernDefenseGellerSystem",
             Opening::QueensGambitAccepted => "QueensGambitAccepted",
+            Opening::QueensGambitDeclinedChigorinExchangeVariation => {
+                "QueensGambitDeclinedChigorinExchangeVariation"
+            }
             Opening::QueensGambitDeclinedChigorinMainLine => "QueensGambitDeclinedChigorinMainLine",
             Opening::QueensPawnOpening => "QueensPawnOpening",
             Opening::QueensPawnOpeningAcceleratedLondonSystem => {
@@ -385,11 +399,14 @@ impl Opening {
             Opening::ScotchGame => "ScotchGame",
             Opening::SicilianDefense => "SicilianDefense",
             Opening::SicilianDefenseBowdlerAttack => "SicilianDefenseBowdlerAttack",
+            Opening::SicilianDefenseCowboyAttack => "SicilianDefenseCowboyAttack",
             Opening::SicilianDefenseOpenAcceleratedDragonModernVariation => {
                 "SicilianDefenseOpenAcceleratedDragonModernVariation"
             }
             Opening::SicilianDefenseSmithMorraGambit => "SicilianDefenseSmithMorraGambit",
+            Opening::SlavDefense => "SlavDefense",
             Opening::SlavDefenseModernBishopsGame => "SlavDefenseModernBishopsGame",
+            Opening::SlavDefenseModernLine => "SlavDefenseModernLine",
             Opening::ThreeKnightsOpening => "ThreeKnightsOpening",
             Opening::VanGeetOpening => "VanGeetOpening",
             Opening::VanGeetOpeningReversedNimzowitschNapoleonAttack => {
@@ -485,6 +502,7 @@ impl Opening {
                 "Kings-Pawn-Opening-Kings-Knight-Variation"
             }
             Opening::KingsPawnOpeningLeonardisVariation => "Kings-Pawn-Opening-Leonardis-Variation",
+            Opening::KingsPawnOpeningTortoiseOpening => "Kings-Pawn-Opening-Tortoise-Opening",
             Opening::MiesesOpening => "Mieses-Opening",
             Opening::ModernDefenseWith1D4 => "Modern-Defense-with-1-d4",
             Opening::ModernDefenseWith1E4 => "Modern-Defense-with-1-e4",
@@ -511,6 +529,9 @@ impl Opening {
                 "Pirc-Defense-Modern-Defense-Geller-System"
             }
             Opening::QueensGambitAccepted => "Queens-Gambit-Accepted",
+            Opening::QueensGambitDeclinedChigorinExchangeVariation => {
+                "Queens-Gambit-Declined-Chigorin-Exchange-Variation"
+            }
             Opening::QueensGambitDeclinedChigorinMainLine => {
                 "Queens-Gambit-Declined-Chigorin-Main-Line"
             }
@@ -554,11 +575,14 @@ impl Opening {
             Opening::ScotchGame => "Scotch-Game",
             Opening::SicilianDefense => "Sicilian-Defense",
             Opening::SicilianDefenseBowdlerAttack => "Sicilian-Defense-Bowdler-Attack",
+            Opening::SicilianDefenseCowboyAttack => "Sicilian-Defense-Cowboy-Attack",
             Opening::SicilianDefenseOpenAcceleratedDragonModernVariation => {
                 "Sicilian-Defense-Open-Accelerated-Dragon-Modern-Variation"
             }
             Opening::SicilianDefenseSmithMorraGambit => "Sicilian-Defense-Smith-Morra-Gambit",
+            Opening::SlavDefense => "Slav-Defense",
             Opening::SlavDefenseModernBishopsGame => "Slav-Defense-Modern-Bishops-Game",
+            Opening::SlavDefenseModernLine => "Slav-Defense-Modern-Line",
             Opening::ThreeKnightsOpening => "Three-Knights-Opening",
             Opening::VanGeetOpening => "Van-Geet-Opening",
             Opening::VanGeetOpeningReversedNimzowitschNapoleonAttack => {

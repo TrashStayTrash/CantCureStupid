@@ -28,7 +28,10 @@ impl AppState {
         schema::settings::create_table(&conn)?;
         schema::game_type_stats::create_table(&conn)?;
         schema::game_history::create_table(&conn)?;
-        Ok(Self { db: Mutex::new(conn), data_dir: dir })
+        Ok(Self {
+            db: Mutex::new(conn),
+            data_dir: dir,
+        })
     }
 }
 

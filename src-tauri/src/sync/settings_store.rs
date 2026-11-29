@@ -47,7 +47,9 @@ pub fn save_username(username: String, state: State<'_, AppState>) -> Result<(),
         return if saved.username == username {
             Ok(())
         } else {
-            Err(AppError::Validation("another username is already saved".into()))
+            Err(AppError::Validation(
+                "another username is already saved".into(),
+            ))
         };
     }
     let first_settings = SettingsInput {
@@ -92,7 +94,10 @@ pub struct SyncedTotals {
 }
 
 /// Adds the new wins to the running totals, refreshes the average accuracies and the last fetch day.
-pub fn save_synced_totals(connection: &mut Connection, totals: &SyncedTotals) -> Result<(), AppError> {
+pub fn save_synced_totals(
+    connection: &mut Connection,
+    totals: &SyncedTotals,
+) -> Result<(), AppError> {
     let settings = read_settings(connection)?;
     let mut input = input_from(&settings);
     input.white_win += totals.new_white_wins;

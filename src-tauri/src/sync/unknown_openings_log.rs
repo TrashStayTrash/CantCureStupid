@@ -15,15 +15,26 @@ pub fn log_unknown_openings(data_dir: &Path, games: &[ParsedGame]) -> Result<(),
     let mut known_content = fs::read_to_string(&log_path).unwrap_or_default();
     let mut log_file = None;
 
-    for (opening_name, game_url) in games.iter().filter_map(|game| game.unknown_opening.as_ref()) {
+    for (opening_name, game_url) in games
+        .iter()
+        .filter_map(|game| game.unknown_opening.as_ref())
+    {
         let line_start = format!("{opening_name}{LOG_SEPARATOR}");
-        if known_content.lines().any(|line| line.starts_with(&line_start)) {
+        if known_content
+            .lines()
+            .any(|line| line.starts_with(&line_start))
+        {
             continue;
         }
         let line = format!("{line_start}{game_url}\n");
         let file = match log_file.as_mut() {
             Some(file) => file,
-            None => log_file.insert(OpenOptions::new().create(true).append(true).open(&log_path)?),
+            None => log_file.insert(
+                OpenOptions::new()
+                    .create(true)
+                    .append(true)
+                    .open(&log_path)?,
+            ),
         };
         file.write_all(line.as_bytes())?;
         known_content.push_str(&line);

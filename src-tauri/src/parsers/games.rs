@@ -21,7 +21,14 @@ pub struct ParsedGame {
 }
 
 /// Chess.com `result` values of a drawn game. Draws are not saved: the `win` column is a boolean.
-const DRAW_RESULTS: [&str; 6] = ["agreed", "repetition", "stalemate", "insufficient", "50move", "timevsinsufficient"];
+const DRAW_RESULTS: [&str; 6] = [
+    "agreed",
+    "repetition",
+    "stalemate",
+    "insufficient",
+    "50move",
+    "timevsinsufficient",
+];
 
 /// Stored in `accuracie` (NOT NULL column) when the game has no accuracy; such games are left out of the averages.
 pub const NO_ACCURACY: f64 = 0.0;
@@ -44,8 +51,12 @@ fn parse_game(game: &Value, username: &str) -> Option<ParsedGame> {
     let game_url = game["url"].as_str()?;
     let game_id = game_url.split('/').next_back()?.parse().ok()?;
 
-    let played_as_white = game["white"]["username"].as_str()?.eq_ignore_ascii_case(username);
-    let played_as_black = game["black"]["username"].as_str()?.eq_ignore_ascii_case(username);
+    let played_as_white = game["white"]["username"]
+        .as_str()?
+        .eq_ignore_ascii_case(username);
+    let played_as_black = game["black"]["username"]
+        .as_str()?
+        .eq_ignore_ascii_case(username);
     if !played_as_white && !played_as_black {
         return None;
     }
@@ -55,10 +66,14 @@ fn parse_game(game: &Value, username: &str) -> Option<ParsedGame> {
         return None;
     }
 
-    let (opening, unknown_opening) = match game["eco"].as_str().and_then(opening_name_from_eco_url) {
+    let (opening, unknown_opening) = match game["eco"].as_str().and_then(opening_name_from_eco_url)
+    {
         Some(opening_name) => match Opening::from_slug(&opening_name) {
             Some(opening) => (opening, None),
-            None => (Opening::Undefined, Some((opening_name, game_url.to_string()))),
+            None => (
+                Opening::Undefined,
+                Some((opening_name, game_url.to_string())),
+            ),
         },
         None => (Opening::Undefined, None),
     };
@@ -68,7 +83,9 @@ fn parse_game(game: &Value, username: &str) -> Option<ParsedGame> {
         game_id,
         played_as_white,
         won: result == "win",
-        accuracy: game["accuracies"][color_key].as_f64().unwrap_or(NO_ACCURACY),
+        accuracy: game["accuracies"][color_key]
+            .as_f64()
+            .unwrap_or(NO_ACCURACY),
         opening,
         date: day_text_from_unix_seconds(game["end_time"].as_i64()?),
         unknown_opening,

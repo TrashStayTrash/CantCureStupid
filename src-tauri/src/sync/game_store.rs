@@ -17,7 +17,10 @@ pub struct InsertedGames {
 }
 
 /// Saves the games in `game_history`. A game id already saved is not saved again.
-pub fn insert_new_games(connection: &mut Connection, games: &[ParsedGame]) -> Result<InsertedGames, AppError> {
+pub fn insert_new_games(
+    connection: &mut Connection,
+    games: &[ParsedGame],
+) -> Result<InsertedGames, AppError> {
     with_transaction(connection, |transaction| {
         let mut inserted = InsertedGames::default();
         for game in games {
@@ -81,7 +84,11 @@ pub struct ColorTotals {
     pub average_accuracy: Option<f64>,
 }
 
-pub fn color_totals(connection: &Connection, game_types: &[GameType], played_as_white: bool) -> Result<ColorTotals, AppError> {
+pub fn color_totals(
+    connection: &Connection,
+    game_types: &[GameType],
+    played_as_white: bool,
+) -> Result<ColorTotals, AppError> {
     let totals = connection.query_row(
         &format!(
             r#"SELECT COUNT(*), COALESCE(SUM("win"), 0), AVG(CASE WHEN "accuracie" > 0 THEN "accuracie" END)
@@ -96,6 +103,9 @@ pub fn color_totals(connection: &Connection, game_types: &[GameType], played_as_
 }
 
 /// Average accuracy of the games played with a color, over every saved game type.
-pub fn average_accuracy(connection: &Connection, played_as_white: bool) -> Result<Option<f64>, AppError> {
+pub fn average_accuracy(
+    connection: &Connection,
+    played_as_white: bool,
+) -> Result<Option<f64>, AppError> {
     Ok(color_totals(connection, &GameType::SAVED, played_as_white)?.average_accuracy)
 }

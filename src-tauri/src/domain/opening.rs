@@ -249,7 +249,10 @@ impl Opening {
 impl Opening {
     /// value -> key. `None` if `value` is not a member.
     pub fn from_value(value: i64) -> Option<Self> {
-        Self::ALL.iter().copied().find(|member| member.value() == value)
+        Self::ALL
+            .iter()
+            .copied()
+            .find(|member| member.value() == value)
     }
 
     /// key -> value.
@@ -263,7 +266,9 @@ impl Opening {
             Opening::Undefined => "Undefined",
             Opening::AlekhinesDefense => "AlekhinesDefense",
             Opening::AlekhinesDefenseMaroczyVariation => "AlekhinesDefenseMaroczyVariation",
-            Opening::AlekhinesDefenseScandinavianVariation => "AlekhinesDefenseScandinavianVariation",
+            Opening::AlekhinesDefenseScandinavianVariation => {
+                "AlekhinesDefenseScandinavianVariation"
+            }
             Opening::AlekhinesDefenseTwoPawnsAttack => "AlekhinesDefenseTwoPawnsAttack",
             Opening::AnderssenOpening => "AnderssenOpening",
             Opening::BirdsOpening => "BirdsOpening",
@@ -286,7 +291,9 @@ impl Opening {
             Opening::ColleSystem => "ColleSystem",
             Opening::EnglishDefense => "EnglishDefense",
             Opening::EnglishOpening => "EnglishOpening",
-            Opening::EnglishOpeningCaroKannDefensiveSystem => "EnglishOpeningCaroKannDefensiveSystem",
+            Opening::EnglishOpeningCaroKannDefensiveSystem => {
+                "EnglishOpeningCaroKannDefensiveSystem"
+            }
             Opening::EnglishOpeningSymmetricalVariation => "EnglishOpeningSymmetricalVariation",
             Opening::EnglundGambit => "EnglundGambit",
             Opening::EnglundGambitMosquitoGambit => "EnglundGambitMosquitoGambit",
@@ -300,17 +307,25 @@ impl Opening {
             Opening::GrobOpeningGrobGambitWith2Bg2 => "GrobOpeningGrobGambitWith2Bg2",
             Opening::IndianGame => "IndianGame",
             Opening::IndianGameEastIndianLondonSystem => "IndianGameEastIndianLondonSystem",
-            Opening::IndianGameKnightsVariationEastIndianDefense => "IndianGameKnightsVariationEastIndianDefense",
+            Opening::IndianGameKnightsVariationEastIndianDefense => {
+                "IndianGameKnightsVariationEastIndianDefense"
+            }
             Opening::ItalianGame => "ItalianGame",
             Opening::KingsFianchettoOpening => "KingsFianchettoOpening",
             Opening::KingsGambitAcceptedParisGambit => "KingsGambitAcceptedParisGambit",
             Opening::KingsGambitAcceptedSchalloppDefense => "KingsGambitAcceptedSchalloppDefense",
-            Opening::KingsGambitDeclinedQueensKnightDefense => "KingsGambitDeclinedQueensKnightDefense",
+            Opening::KingsGambitDeclinedQueensKnightDefense => {
+                "KingsGambitDeclinedQueensKnightDefense"
+            }
             Opening::KingsIndianAttack => "KingsIndianAttack",
             Opening::KingsIndianAttackSicilianVariation => "KingsIndianAttackSicilianVariation",
             Opening::KingsPawnOpening => "KingsPawnOpening",
-            Opening::KingsPawnOpeningKingsKnightGunderamDefense => "KingsPawnOpeningKingsKnightGunderamDefense",
-            Opening::KingsPawnOpeningKingsKnightKonstantinopolskyVariation => "KingsPawnOpeningKingsKnightKonstantinopolskyVariation",
+            Opening::KingsPawnOpeningKingsKnightGunderamDefense => {
+                "KingsPawnOpeningKingsKnightGunderamDefense"
+            }
+            Opening::KingsPawnOpeningKingsKnightKonstantinopolskyVariation => {
+                "KingsPawnOpeningKingsKnightKonstantinopolskyVariation"
+            }
             Opening::KingsPawnOpeningKingsKnightVariation => "KingsPawnOpeningKingsKnightVariation",
             Opening::KingsPawnOpeningLeonardisVariation => "KingsPawnOpeningLeonardisVariation",
             Opening::MiesesOpening => "MiesesOpening",
@@ -318,9 +333,13 @@ impl Opening {
             Opening::ModernDefenseWith1E4 => "ModernDefenseWith1E4",
             Opening::NimzowitschDefense => "NimzowitschDefense",
             Opening::NimzowitschDefenseDeclined => "NimzowitschDefenseDeclined",
-            Opening::NimzowitschDefenseKennedyLinksspringerVariation => "NimzowitschDefenseKennedyLinksspringerVariation",
+            Opening::NimzowitschDefenseKennedyLinksspringerVariation => {
+                "NimzowitschDefenseKennedyLinksspringerVariation"
+            }
             Opening::NimzowitschDefenseKennedyVariation => "NimzowitschDefenseKennedyVariation",
-            Opening::NimzowitschDefenseScandinavianBogoljubovVariation => "NimzowitschDefenseScandinavianBogoljubovVariation",
+            Opening::NimzowitschDefenseScandinavianBogoljubovVariation => {
+                "NimzowitschDefenseScandinavianBogoljubovVariation"
+            }
             Opening::OldBenoniDefense => "OldBenoniDefense",
             Opening::PetrovsDefense => "PetrovsDefense",
             Opening::PetrovsDefenseClassicalPaulsenAttack => "PetrovsDefenseClassicalPaulsenAttack",
@@ -333,39 +352,55 @@ impl Opening {
             Opening::QueensGambitAccepted => "QueensGambitAccepted",
             Opening::QueensGambitDeclinedChigorinMainLine => "QueensGambitDeclinedChigorinMainLine",
             Opening::QueensPawnOpening => "QueensPawnOpening",
-            Opening::QueensPawnOpeningAcceleratedLondonSystem => "QueensPawnOpeningAcceleratedLondonSystem",
-            Opening::QueensPawnOpeningBlackmarDiemerLembergerEndgameVariation => "QueensPawnOpeningBlackmarDiemerLembergerEndgameVariation",
+            Opening::QueensPawnOpeningAcceleratedLondonSystem => {
+                "QueensPawnOpeningAcceleratedLondonSystem"
+            }
+            Opening::QueensPawnOpeningBlackmarDiemerLembergerEndgameVariation => {
+                "QueensPawnOpeningBlackmarDiemerLembergerEndgameVariation"
+            }
             Opening::QueensPawnOpeningBlackmarGambit => "QueensPawnOpeningBlackmarGambit",
             Opening::QueensPawnOpeningChigorinVariation => "QueensPawnOpeningChigorinVariation",
             Opening::QueensPawnOpeningEnglishRatDefense => "QueensPawnOpeningEnglishRatDefense",
             Opening::QueensPawnOpeningHorwitzDefense => "QueensPawnOpeningHorwitzDefense",
             Opening::QueensPawnOpeningKrauseVariation => "QueensPawnOpeningKrauseVariation",
             Opening::QueensPawnOpeningMikenasDefense => "QueensPawnOpeningMikenasDefense",
-            Opening::QueensPawnOpeningSymmetricalVariation => "QueensPawnOpeningSymmetricalVariation",
+            Opening::QueensPawnOpeningSymmetricalVariation => {
+                "QueensPawnOpeningSymmetricalVariation"
+            }
             Opening::QueensPawnOpeningTartakowerVariation => "QueensPawnOpeningTartakowerVariation",
             Opening::QueensPawnOpeningZukertortVariation => "QueensPawnOpeningZukertortVariation",
             Opening::RetiOpening => "RetiOpening",
-            Opening::RetiOpeningKingsideFianchettoVariation => "RetiOpeningKingsideFianchettoVariation",
+            Opening::RetiOpeningKingsideFianchettoVariation => {
+                "RetiOpeningKingsideFianchettoVariation"
+            }
             Opening::RichterVeresovAttack => "RichterVeresovAttack",
             Opening::RuyLopezOpeningBerlinDefense => "RuyLopezOpeningBerlinDefense",
             Opening::SaragossaOpening => "SaragossaOpening",
             Opening::ScandinavianDefense => "ScandinavianDefense",
             Opening::ScandinavianDefenseClosed => "ScandinavianDefenseClosed",
-            Opening::ScandinavianDefenseMiesesKotrcVariation => "ScandinavianDefenseMiesesKotrcVariation",
+            Opening::ScandinavianDefenseMiesesKotrcVariation => {
+                "ScandinavianDefenseMiesesKotrcVariation"
+            }
             Opening::ScandinavianDefenseModernVariation => "ScandinavianDefenseModernVariation",
             Opening::ScotchGame => "ScotchGame",
             Opening::SicilianDefense => "SicilianDefense",
             Opening::SicilianDefenseBowdlerAttack => "SicilianDefenseBowdlerAttack",
-            Opening::SicilianDefenseOpenAcceleratedDragonModernVariation => "SicilianDefenseOpenAcceleratedDragonModernVariation",
+            Opening::SicilianDefenseOpenAcceleratedDragonModernVariation => {
+                "SicilianDefenseOpenAcceleratedDragonModernVariation"
+            }
             Opening::SicilianDefenseSmithMorraGambit => "SicilianDefenseSmithMorraGambit",
             Opening::SlavDefenseModernBishopsGame => "SlavDefenseModernBishopsGame",
             Opening::ThreeKnightsOpening => "ThreeKnightsOpening",
             Opening::VanGeetOpening => "VanGeetOpening",
-            Opening::VanGeetOpeningReversedNimzowitschNapoleonAttack => "VanGeetOpeningReversedNimzowitschNapoleonAttack",
+            Opening::VanGeetOpeningReversedNimzowitschNapoleonAttack => {
+                "VanGeetOpeningReversedNimzowitschNapoleonAttack"
+            }
             Opening::VanTKruijsOpening => "VanTKruijsOpening",
             Opening::ViennaGame => "ViennaGame",
             Opening::ViennaGameAnderssenDefense => "ViennaGameAnderssenDefense",
-            Opening::ViennaGameFalkbeerMiesesPaulsenVariationPollockGambit => "ViennaGameFalkbeerMiesesPaulsenVariationPollockGambit",
+            Opening::ViennaGameFalkbeerMiesesPaulsenVariationPollockGambit => {
+                "ViennaGameFalkbeerMiesesPaulsenVariationPollockGambit"
+            }
             Opening::ViennaGameFalkbeerMiesesVariation => "ViennaGameFalkbeerMiesesVariation",
             Opening::ViennaGameFalkbeerVariation => "ViennaGameFalkbeerVariation",
             Opening::ViennaGameFalkbeerViennaGambit => "ViennaGameFalkbeerViennaGambit",
@@ -380,7 +415,9 @@ impl Opening {
             Opening::Undefined => "Undefined",
             Opening::AlekhinesDefense => "Alekhines-Defense",
             Opening::AlekhinesDefenseMaroczyVariation => "Alekhines-Defense-Maroczy-Variation",
-            Opening::AlekhinesDefenseScandinavianVariation => "Alekhines-Defense-Scandinavian-Variation",
+            Opening::AlekhinesDefenseScandinavianVariation => {
+                "Alekhines-Defense-Scandinavian-Variation"
+            }
             Opening::AlekhinesDefenseTwoPawnsAttack => "Alekhines-Defense-Two-Pawns-Attack",
             Opening::AnderssenOpening => "Anderssen-Opening",
             Opening::BirdsOpening => "Birds-Opening",
@@ -399,11 +436,15 @@ impl Opening {
             Opening::CaroKannDefenseTartakowerVariation => "Caro-Kann-Defense-Tartakower-Variation",
             Opening::CaroKannDefenseTwoKnightsAttack => "Caro-Kann-Defense-Two-Knights-Attack",
             Opening::CenterGame => "Center-Game",
-            Opening::ClosedSicilianDefenseTraditionalLine => "Closed-Sicilian-Defense-Traditional-Line",
+            Opening::ClosedSicilianDefenseTraditionalLine => {
+                "Closed-Sicilian-Defense-Traditional-Line"
+            }
             Opening::ColleSystem => "Colle-System",
             Opening::EnglishDefense => "English-Defense",
             Opening::EnglishOpening => "English-Opening",
-            Opening::EnglishOpeningCaroKannDefensiveSystem => "English-Opening-Caro-Kann-Defensive-System",
+            Opening::EnglishOpeningCaroKannDefensiveSystem => {
+                "English-Opening-Caro-Kann-Defensive-System"
+            }
             Opening::EnglishOpeningSymmetricalVariation => "English-Opening-Symmetrical-Variation",
             Opening::EnglundGambit => "Englund-Gambit",
             Opening::EnglundGambitMosquitoGambit => "Englund-Gambit-Mosquito-Gambit",
@@ -411,89 +452,140 @@ impl Opening {
             Opening::FourKnightsGameItalianVariation => "Four-Knights-Game-Italian-Variation",
             Opening::FourKnightsGameScotchVariation => "Four-Knights-Game-Scotch-Variation",
             Opening::FourKnightsGameSpanishVariation => "Four-Knights-Game-Spanish-Variation",
-            Opening::FrenchDefenseClassicalBurnVariation => "French-Defense-Classical-Burn-Variation",
+            Opening::FrenchDefenseClassicalBurnVariation => {
+                "French-Defense-Classical-Burn-Variation"
+            }
             Opening::FrenchDefenseNormalVariation => "French-Defense-Normal-Variation",
             Opening::FrenchDefenseQueensKnightVariation => "French-Defense-Queens-Knight-Variation",
             Opening::GrobOpeningGrobGambitWith2Bg2 => "Grob-Opening-Grob-Gambit-with-2-Bg2",
             Opening::IndianGame => "Indian-Game",
             Opening::IndianGameEastIndianLondonSystem => "Indian-Game-East-Indian-London-System",
-            Opening::IndianGameKnightsVariationEastIndianDefense => "Indian-Game-Knights-Variation-East-Indian-Defense",
+            Opening::IndianGameKnightsVariationEastIndianDefense => {
+                "Indian-Game-Knights-Variation-East-Indian-Defense"
+            }
             Opening::ItalianGame => "Italian-Game",
             Opening::KingsFianchettoOpening => "Kings-Fianchetto-Opening",
             Opening::KingsGambitAcceptedParisGambit => "Kings-Gambit-Accepted-Paris-Gambit",
-            Opening::KingsGambitAcceptedSchalloppDefense => "Kings-Gambit-Accepted-Schallopp-Defense",
-            Opening::KingsGambitDeclinedQueensKnightDefense => "Kings-Gambit-Declined-Queens-Knight-Defense",
+            Opening::KingsGambitAcceptedSchalloppDefense => {
+                "Kings-Gambit-Accepted-Schallopp-Defense"
+            }
+            Opening::KingsGambitDeclinedQueensKnightDefense => {
+                "Kings-Gambit-Declined-Queens-Knight-Defense"
+            }
             Opening::KingsIndianAttack => "Kings-Indian-Attack",
             Opening::KingsIndianAttackSicilianVariation => "Kings-Indian-Attack-Sicilian-Variation",
             Opening::KingsPawnOpening => "Kings-Pawn-Opening",
-            Opening::KingsPawnOpeningKingsKnightGunderamDefense => "Kings-Pawn-Opening-Kings-Knight-Gunderam-Defense",
-            Opening::KingsPawnOpeningKingsKnightKonstantinopolskyVariation => "Kings-Pawn-Opening-Kings-Knight-Konstantinopolsky-Variation",
-            Opening::KingsPawnOpeningKingsKnightVariation => "Kings-Pawn-Opening-Kings-Knight-Variation",
+            Opening::KingsPawnOpeningKingsKnightGunderamDefense => {
+                "Kings-Pawn-Opening-Kings-Knight-Gunderam-Defense"
+            }
+            Opening::KingsPawnOpeningKingsKnightKonstantinopolskyVariation => {
+                "Kings-Pawn-Opening-Kings-Knight-Konstantinopolsky-Variation"
+            }
+            Opening::KingsPawnOpeningKingsKnightVariation => {
+                "Kings-Pawn-Opening-Kings-Knight-Variation"
+            }
             Opening::KingsPawnOpeningLeonardisVariation => "Kings-Pawn-Opening-Leonardis-Variation",
             Opening::MiesesOpening => "Mieses-Opening",
             Opening::ModernDefenseWith1D4 => "Modern-Defense-with-1-d4",
             Opening::ModernDefenseWith1E4 => "Modern-Defense-with-1-e4",
             Opening::NimzowitschDefense => "Nimzowitsch-Defense",
             Opening::NimzowitschDefenseDeclined => "Nimzowitsch-Defense-Declined",
-            Opening::NimzowitschDefenseKennedyLinksspringerVariation => "Nimzowitsch-Defense-Kennedy-Linksspringer-Variation",
+            Opening::NimzowitschDefenseKennedyLinksspringerVariation => {
+                "Nimzowitsch-Defense-Kennedy-Linksspringer-Variation"
+            }
             Opening::NimzowitschDefenseKennedyVariation => "Nimzowitsch-Defense-Kennedy-Variation",
-            Opening::NimzowitschDefenseScandinavianBogoljubovVariation => "Nimzowitsch-Defense-Scandinavian-Bogoljubov-Variation",
+            Opening::NimzowitschDefenseScandinavianBogoljubovVariation => {
+                "Nimzowitsch-Defense-Scandinavian-Bogoljubov-Variation"
+            }
             Opening::OldBenoniDefense => "Old-Benoni-Defense",
             Opening::PetrovsDefense => "Petrovs-Defense",
-            Opening::PetrovsDefenseClassicalPaulsenAttack => "Petrovs-Defense-Classical-Paulsen-Attack",
+            Opening::PetrovsDefenseClassicalPaulsenAttack => {
+                "Petrovs-Defense-Classical-Paulsen-Attack"
+            }
             Opening::PetrovsDefenseThreeKnightsGame => "Petrovs-Defense-Three-Knights-Game",
             Opening::PhilidorDefense => "Philidor-Defense",
             Opening::PircDefense => "Pirc-Defense",
             Opening::PircDefenseMainLineKholmovSystem => "Pirc-Defense-Main-Line-Kholmov-System",
             Opening::PircDefenseMaroczyDefense => "Pirc-Defense-Maroczy-Defense",
-            Opening::PircDefenseModernDefenseGellerSystem => "Pirc-Defense-Modern-Defense-Geller-System",
+            Opening::PircDefenseModernDefenseGellerSystem => {
+                "Pirc-Defense-Modern-Defense-Geller-System"
+            }
             Opening::QueensGambitAccepted => "Queens-Gambit-Accepted",
-            Opening::QueensGambitDeclinedChigorinMainLine => "Queens-Gambit-Declined-Chigorin-Main-Line",
+            Opening::QueensGambitDeclinedChigorinMainLine => {
+                "Queens-Gambit-Declined-Chigorin-Main-Line"
+            }
             Opening::QueensPawnOpening => "Queens-Pawn-Opening",
-            Opening::QueensPawnOpeningAcceleratedLondonSystem => "Queens-Pawn-Opening-Accelerated-London-System",
-            Opening::QueensPawnOpeningBlackmarDiemerLembergerEndgameVariation => "Queens-Pawn-Opening-Blackmar-Diemer-Lemberger-Endgame-Variation",
+            Opening::QueensPawnOpeningAcceleratedLondonSystem => {
+                "Queens-Pawn-Opening-Accelerated-London-System"
+            }
+            Opening::QueensPawnOpeningBlackmarDiemerLembergerEndgameVariation => {
+                "Queens-Pawn-Opening-Blackmar-Diemer-Lemberger-Endgame-Variation"
+            }
             Opening::QueensPawnOpeningBlackmarGambit => "Queens-Pawn-Opening-Blackmar-Gambit",
             Opening::QueensPawnOpeningChigorinVariation => "Queens-Pawn-Opening-Chigorin-Variation",
-            Opening::QueensPawnOpeningEnglishRatDefense => "Queens-Pawn-Opening-English-Rat-Defense",
+            Opening::QueensPawnOpeningEnglishRatDefense => {
+                "Queens-Pawn-Opening-English-Rat-Defense"
+            }
             Opening::QueensPawnOpeningHorwitzDefense => "Queens-Pawn-Opening-Horwitz-Defense",
             Opening::QueensPawnOpeningKrauseVariation => "Queens-Pawn-Opening-Krause-Variation",
             Opening::QueensPawnOpeningMikenasDefense => "Queens-Pawn-Opening-Mikenas-Defense",
-            Opening::QueensPawnOpeningSymmetricalVariation => "Queens-Pawn-Opening-Symmetrical-Variation",
-            Opening::QueensPawnOpeningTartakowerVariation => "Queens-Pawn-Opening-Tartakower-Variation",
-            Opening::QueensPawnOpeningZukertortVariation => "Queens-Pawn-Opening-Zukertort-Variation",
+            Opening::QueensPawnOpeningSymmetricalVariation => {
+                "Queens-Pawn-Opening-Symmetrical-Variation"
+            }
+            Opening::QueensPawnOpeningTartakowerVariation => {
+                "Queens-Pawn-Opening-Tartakower-Variation"
+            }
+            Opening::QueensPawnOpeningZukertortVariation => {
+                "Queens-Pawn-Opening-Zukertort-Variation"
+            }
             Opening::RetiOpening => "Reti-Opening",
-            Opening::RetiOpeningKingsideFianchettoVariation => "Reti-Opening-Kingside-Fianchetto-Variation",
+            Opening::RetiOpeningKingsideFianchettoVariation => {
+                "Reti-Opening-Kingside-Fianchetto-Variation"
+            }
             Opening::RichterVeresovAttack => "Richter-Veresov-Attack",
             Opening::RuyLopezOpeningBerlinDefense => "Ruy-Lopez-Opening-Berlin-Defense",
             Opening::SaragossaOpening => "Saragossa-Opening",
             Opening::ScandinavianDefense => "Scandinavian-Defense",
             Opening::ScandinavianDefenseClosed => "Scandinavian-Defense-Closed",
-            Opening::ScandinavianDefenseMiesesKotrcVariation => "Scandinavian-Defense-Mieses-Kotrc-Variation",
+            Opening::ScandinavianDefenseMiesesKotrcVariation => {
+                "Scandinavian-Defense-Mieses-Kotrc-Variation"
+            }
             Opening::ScandinavianDefenseModernVariation => "Scandinavian-Defense-Modern-Variation",
             Opening::ScotchGame => "Scotch-Game",
             Opening::SicilianDefense => "Sicilian-Defense",
             Opening::SicilianDefenseBowdlerAttack => "Sicilian-Defense-Bowdler-Attack",
-            Opening::SicilianDefenseOpenAcceleratedDragonModernVariation => "Sicilian-Defense-Open-Accelerated-Dragon-Modern-Variation",
+            Opening::SicilianDefenseOpenAcceleratedDragonModernVariation => {
+                "Sicilian-Defense-Open-Accelerated-Dragon-Modern-Variation"
+            }
             Opening::SicilianDefenseSmithMorraGambit => "Sicilian-Defense-Smith-Morra-Gambit",
             Opening::SlavDefenseModernBishopsGame => "Slav-Defense-Modern-Bishops-Game",
             Opening::ThreeKnightsOpening => "Three-Knights-Opening",
             Opening::VanGeetOpening => "Van-Geet-Opening",
-            Opening::VanGeetOpeningReversedNimzowitschNapoleonAttack => "Van-Geet-Opening-Reversed-Nimzowitsch-Napoleon-Attack",
+            Opening::VanGeetOpeningReversedNimzowitschNapoleonAttack => {
+                "Van-Geet-Opening-Reversed-Nimzowitsch-Napoleon-Attack"
+            }
             Opening::VanTKruijsOpening => "Van-t-Kruijs-Opening",
             Opening::ViennaGame => "Vienna-Game",
             Opening::ViennaGameAnderssenDefense => "Vienna-Game-Anderssen-Defense",
-            Opening::ViennaGameFalkbeerMiesesPaulsenVariationPollockGambit => "Vienna-Game-Falkbeer-Mieses-Paulsen-Variation-Pollock-Gambit",
+            Opening::ViennaGameFalkbeerMiesesPaulsenVariationPollockGambit => {
+                "Vienna-Game-Falkbeer-Mieses-Paulsen-Variation-Pollock-Gambit"
+            }
             Opening::ViennaGameFalkbeerMiesesVariation => "Vienna-Game-Falkbeer-Mieses-Variation",
             Opening::ViennaGameFalkbeerVariation => "Vienna-Game-Falkbeer-Variation",
             Opening::ViennaGameFalkbeerViennaGambit => "Vienna-Game-Falkbeer-Vienna-Gambit",
             Opening::ViennaGameMaxLangeDefense => "Vienna-Game-Max-Lange-Defense",
-            Opening::ViennaGameMaxLangePaulsenVariation => "Vienna-Game-Max-Lange-Paulsen-Variation",
+            Opening::ViennaGameMaxLangePaulsenVariation => {
+                "Vienna-Game-Max-Lange-Paulsen-Variation"
+            }
         }
     }
 
     /// Chess.com name (as found in the `eco` url) -> key. `None` if it is not a member.
     pub fn from_slug(slug: &str) -> Option<Self> {
-        Self::ALL.iter().copied().find(|member| member.slug() == slug)
+        Self::ALL
+            .iter()
+            .copied()
+            .find(|member| member.slug() == slug)
     }
 }
 
@@ -527,7 +619,8 @@ impl Serialize for Opening {
 impl<'de> Deserialize<'de> for Opening {
     fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = i64::deserialize(deserializer)?;
-        Self::from_value(value).ok_or_else(|| serde::de::Error::custom(format!("{value} is not an Opening value")))
+        Self::from_value(value)
+            .ok_or_else(|| serde::de::Error::custom(format!("{value} is not an Opening value")))
     }
 }
 

@@ -5,12 +5,12 @@ use std::sync::MutexGuard;
 use rusqlite::Connection;
 use tauri::State;
 
+use crate::AppState;
 use crate::business::game_type_stats as logic;
 use crate::error::AppError;
 use crate::models::entity::Entity;
 #[allow(unused_imports)]
 use crate::models::game_type_stats::{GameTypeStats, GameTypeStatsDto, GameTypeStatsInput};
-use crate::AppState;
 
 fn db<'a>(state: &'a State<'_, AppState>) -> Result<MutexGuard<'a, Connection>, AppError> {
     state
@@ -21,7 +21,10 @@ fn db<'a>(state: &'a State<'_, AppState>) -> Result<MutexGuard<'a, Connection>, 
 
 /// One row (entity) by id, or null.
 #[tauri::command]
-pub fn game_type_stats_get(id: i64, state: State<'_, AppState>) -> Result<Option<GameTypeStats>, AppError> {
+pub fn game_type_stats_get(
+    id: i64,
+    state: State<'_, AppState>,
+) -> Result<Option<GameTypeStats>, AppError> {
     logic::get_by_id(&*db(&state)?, id)
 }
 
@@ -33,31 +36,49 @@ pub fn game_type_stats_list(state: State<'_, AppState>) -> Result<Vec<GameTypeSt
 
 /// One row as a DTO (with its left-join values), or null.
 #[tauri::command]
-pub fn game_type_stats_get_dto(id: i64, state: State<'_, AppState>) -> Result<Option<GameTypeStatsDto>, AppError> {
+pub fn game_type_stats_get_dto(
+    id: i64,
+    state: State<'_, AppState>,
+) -> Result<Option<GameTypeStatsDto>, AppError> {
     logic::get_dto_by_id(&*db(&state)?, id)
 }
 
 /// All rows as DTOs (with their left-join values).
 #[tauri::command]
-pub fn game_type_stats_list_dtos(state: State<'_, AppState>) -> Result<Vec<GameTypeStatsDto>, AppError> {
+pub fn game_type_stats_list_dtos(
+    state: State<'_, AppState>,
+) -> Result<Vec<GameTypeStatsDto>, AppError> {
     logic::list_dtos(&*db(&state)?)
 }
 
 /// Keeps the rows whose text fields contain `query` (case-insensitive), in their original order.
 #[tauri::command]
-pub fn game_type_stats_search(query: String, state: State<'_, AppState>) -> Result<Vec<GameTypeStatsDto>, AppError> {
-    logic::list_dtos(&*db(&state)?).map(|mut rows| { rows.retain(|row| row.matches_text(&query)); rows })
+pub fn game_type_stats_search(
+    query: String,
+    state: State<'_, AppState>,
+) -> Result<Vec<GameTypeStatsDto>, AppError> {
+    logic::list_dtos(&*db(&state)?).map(|mut rows| {
+        rows.retain(|row| row.matches_text(&query));
+        rows
+    })
 }
 
 /// INSERT (transaction); returns the new row.
 #[tauri::command]
-pub fn game_type_stats_create(input: GameTypeStatsInput, state: State<'_, AppState>) -> Result<GameTypeStats, AppError> {
+pub fn game_type_stats_create(
+    input: GameTypeStatsInput,
+    state: State<'_, AppState>,
+) -> Result<GameTypeStats, AppError> {
     logic::create(&mut *db(&state)?, &input)
 }
 
 /// UPDATE (transaction); returns the updated row.
 #[tauri::command]
-pub fn game_type_stats_update(id: i64, input: GameTypeStatsInput, state: State<'_, AppState>) -> Result<GameTypeStats, AppError> {
+pub fn game_type_stats_update(
+    id: i64,
+    input: GameTypeStatsInput,
+    state: State<'_, AppState>,
+) -> Result<GameTypeStats, AppError> {
     logic::update(&mut *db(&state)?, id, &input)
 }
 

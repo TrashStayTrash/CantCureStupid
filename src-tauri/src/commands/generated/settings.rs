@@ -5,12 +5,12 @@ use std::sync::MutexGuard;
 use rusqlite::Connection;
 use tauri::State;
 
+use crate::AppState;
 use crate::business::settings as logic;
 use crate::error::AppError;
 use crate::models::entity::Entity;
 #[allow(unused_imports)]
 use crate::models::settings::{Settings, SettingsDto, SettingsInput};
-use crate::AppState;
 
 fn db<'a>(state: &'a State<'_, AppState>) -> Result<MutexGuard<'a, Connection>, AppError> {
     state
@@ -33,7 +33,10 @@ pub fn settings_list(state: State<'_, AppState>) -> Result<Vec<Settings>, AppErr
 
 /// One row as a DTO (with its left-join values), or null.
 #[tauri::command]
-pub fn settings_get_dto(id: i64, state: State<'_, AppState>) -> Result<Option<SettingsDto>, AppError> {
+pub fn settings_get_dto(
+    id: i64,
+    state: State<'_, AppState>,
+) -> Result<Option<SettingsDto>, AppError> {
     logic::get_dto_by_id(&*db(&state)?, id)
 }
 
@@ -45,19 +48,32 @@ pub fn settings_list_dtos(state: State<'_, AppState>) -> Result<Vec<SettingsDto>
 
 /// Keeps the rows whose text fields contain `query` (case-insensitive), in their original order.
 #[tauri::command]
-pub fn settings_search(query: String, state: State<'_, AppState>) -> Result<Vec<SettingsDto>, AppError> {
-    logic::list_dtos(&*db(&state)?).map(|mut rows| { rows.retain(|row| row.matches_text(&query)); rows })
+pub fn settings_search(
+    query: String,
+    state: State<'_, AppState>,
+) -> Result<Vec<SettingsDto>, AppError> {
+    logic::list_dtos(&*db(&state)?).map(|mut rows| {
+        rows.retain(|row| row.matches_text(&query));
+        rows
+    })
 }
 
 /// INSERT (transaction); returns the new row.
 #[tauri::command]
-pub fn settings_create(input: SettingsInput, state: State<'_, AppState>) -> Result<Settings, AppError> {
+pub fn settings_create(
+    input: SettingsInput,
+    state: State<'_, AppState>,
+) -> Result<Settings, AppError> {
     logic::create(&mut *db(&state)?, &input)
 }
 
 /// UPDATE (transaction); returns the updated row.
 #[tauri::command]
-pub fn settings_update(id: i64, input: SettingsInput, state: State<'_, AppState>) -> Result<Settings, AppError> {
+pub fn settings_update(
+    id: i64,
+    input: SettingsInput,
+    state: State<'_, AppState>,
+) -> Result<Settings, AppError> {
     logic::update(&mut *db(&state)?, id, &input)
 }
 

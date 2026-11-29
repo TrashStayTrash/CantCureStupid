@@ -19,7 +19,9 @@ pub struct PreferredOpening {
 /// The opening used in the most saved games, every game type together.
 /// Games without a known opening (`Undefined`) are not counted. `None` while no game with an opening is saved.
 #[tauri::command]
-pub fn fetch_preferred_opening(state: State<'_, AppState>) -> Result<Option<PreferredOpening>, AppError> {
+pub fn fetch_preferred_opening(
+    state: State<'_, AppState>,
+) -> Result<Option<PreferredOpening>, AppError> {
     let connection = lock_database(&state)?;
     let most_used_opening: Option<(i64, i64)> = connection
         .query_row(
@@ -31,6 +33,9 @@ pub fn fetch_preferred_opening(state: State<'_, AppState>) -> Result<Option<Pref
         )
         .optional()?;
     Ok(most_used_opening.and_then(|(opening_value, games)| {
-        Opening::from_value(opening_value).map(|opening| PreferredOpening { slug: opening.slug().to_string(), games })
+        Opening::from_value(opening_value).map(|opening| PreferredOpening {
+            slug: opening.slug().to_string(),
+            games,
+        })
     }))
 }

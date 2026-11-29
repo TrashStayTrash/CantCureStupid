@@ -33,7 +33,10 @@ pub fn refresh_game_type_stats(connection: &mut Connection) -> Result<(), AppErr
         let white = color_totals(connection, &[game_type], true)?;
         let black = color_totals(connection, &[game_type], false)?;
         let input = input_from(game_type, white, black);
-        match saved_rows.iter().find(|row| row.game_type == game_type.value()) {
+        match saved_rows
+            .iter()
+            .find(|row| row.game_type == game_type.value())
+        {
             Some(saved_row) => game_type_stats_table::update(connection, saved_row.id, &input)?,
             None => game_type_stats_table::create(connection, &input)?,
         };

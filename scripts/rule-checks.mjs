@@ -13,7 +13,7 @@ export const LINE_LIMIT_EXEMPTIONS = {
 export const ALLOWED_FOLDERS_FRONTEND = ["api", "assets", "components", "helpers", "stores", "types", "views"];
 export const ALLOWED_FOLDERS_BACKEND = [
   "api", "parsers", "domain", "business", "models", "schema", "commands", "enums",
-  "sync", "stats", "storage", "helpers",
+  "sync", "stats", "storage", "helpers", "updater",
 ];
 
 // Allowed on purpose: `tx` (database transaction), `conn` (database connection), `err` (error), `e` in a catch block.

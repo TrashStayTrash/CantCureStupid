@@ -63,7 +63,11 @@ pub trait Entity {
     /// Use it with std: `rows.retain(|r| r.matches_text("rene"))` finds "René".
     fn matches_text(&self, needle: &str) -> bool {
         let needle = fold_text(needle.trim());
-        needle.is_empty() || self.text_fields().iter().any(|f| fold_text(f).contains(&needle))
+        needle.is_empty()
+            || self
+                .text_fields()
+                .iter()
+                .any(|f| fold_text(f).contains(&needle))
     }
 }
 
@@ -75,16 +79,32 @@ mod tests {
 
     impl Entity for Item {
         const TABLE: &'static str = "item";
-        fn id(&self) -> i64 { self.0 }
-        fn created_at(&self) -> &str { "" }
-        fn updated_at(&self) -> &str { "" }
-        fn deleted_at(&self) -> Option<&str> { None }
-        fn sync_status(&self) -> Option<i64> { None }
-        fn text_fields(&self) -> Vec<&str> { vec![self.1] }
+        fn id(&self) -> i64 {
+            self.0
+        }
+        fn created_at(&self) -> &str {
+            ""
+        }
+        fn updated_at(&self) -> &str {
+            ""
+        }
+        fn deleted_at(&self) -> Option<&str> {
+            None
+        }
+        fn sync_status(&self) -> Option<i64> {
+            None
+        }
+        fn text_fields(&self) -> Vec<&str> {
+            vec![self.1]
+        }
     }
 
     fn items() -> Vec<Item> {
-        vec![Item(1, "Apple pie"), Item(2, "banana"), Item(3, "Pineapple")]
+        vec![
+            Item(1, "Apple pie"),
+            Item(2, "banana"),
+            Item(3, "Pineapple"),
+        ]
     }
 
     #[test]
@@ -99,21 +119,30 @@ mod tests {
     #[test]
     fn std_vec_covers_head_find_filter_and_search() {
         assert_eq!(items().first().map(|i| i.0), Some(1), "the head");
-        assert_eq!(items().iter().find(|i| i.id() == 2).map(|i| i.1), Some("banana"));
+        assert_eq!(
+            items().iter().find(|i| i.id() == 2).map(|i| i.1),
+            Some("banana")
+        );
         assert_eq!(items().iter().filter(|i| i.0 > 1).count(), 2);
 
         let mut found = items();
         found.retain(|i| i.matches_text("apple"));
-        assert_eq!(found.iter().map(|i| i.0).collect::<Vec<_>>(), vec![1, 3], "order is kept");
+        assert_eq!(
+            found.iter().map(|i| i.0).collect::<Vec<_>>(),
+            vec![1, 3],
+            "order is kept"
+        );
     }
     #[test]
     fn accents_and_case_are_ignored_both_ways() {
         assert!(Item(1, "René Tremblay").matches_text("rene"));
         assert!(Item(1, "rene").matches_text("RENÉ"));
         assert!(Item(1, "Œuvre").matches_text("oeuvre"));
-        assert!(Item(1, "Zoe\u{308}").matches_text("zoe"), "decomposed accents too");
+        assert!(
+            Item(1, "Zoe\u{308}").matches_text("zoe"),
+            "decomposed accents too"
+        );
         assert!(!Item(1, "René").matches_text("renée"));
         assert_eq!(fold_text("Émile Côté"), "emile cote");
     }
-
 }

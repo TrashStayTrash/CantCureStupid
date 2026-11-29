@@ -28,13 +28,21 @@ fn saved_game_types_of_name(game_type_name: &str) -> Result<Vec<GameType>, AppEr
     GameType::ALL
         .iter()
         .find(|game_type| game_type.name() == game_type_name)
-        .map(|game_type| Some(*game_type).filter(|game_type| game_type.is_saved()).into_iter().collect())
+        .map(|game_type| {
+            Some(*game_type)
+                .filter(|game_type| game_type.is_saved())
+                .into_iter()
+                .collect()
+        })
         .ok_or_else(|| AppError::Validation(format!("unknown game type: {game_type_name}")))
 }
 
 /// Wins and losses of every day with at least one saved game of the game type (or `All`), oldest day first.
 #[tauri::command]
-pub fn fetch_daily_results(game_type: String, state: State<'_, AppState>) -> Result<Vec<DailyResult>, AppError> {
+pub fn fetch_daily_results(
+    game_type: String,
+    state: State<'_, AppState>,
+) -> Result<Vec<DailyResult>, AppError> {
     let game_types = saved_game_types_of_name(&game_type)?;
     if game_types.is_empty() {
         return Ok(Vec::new());
@@ -48,7 +56,13 @@ pub fn fetch_daily_results(game_type: String, state: State<'_, AppState>) -> Res
         game_type_values_sql(&game_types)
     ))?;
     let daily_results = statement
-        .query_map([], |row| Ok(DailyResult { date: row.get(0)?, wins: row.get(1)?, losses: row.get(2)? }))?
+        .query_map([], |row| {
+            Ok(DailyResult {
+                date: row.get(0)?,
+                wins: row.get(1)?,
+                losses: row.get(2)?,
+            })
+        })?
         .collect::<Result<Vec<_>, _>>()?;
     Ok(daily_results)
 }

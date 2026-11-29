@@ -1,11 +1,11 @@
 use serde_json::Value;
 use tauri::State;
 
+use crate::AppState;
 use crate::error::AppError;
 use crate::parsers::games::{ParsedGame, parse_games};
 use crate::parsers::player_profile::{PlayerProfile, parse_player_profile};
 use crate::parsers::player_stats::{GameTypeStats, parse_game_type_stats};
-use crate::AppState;
 use crate::sync::settings_store;
 
 const BASE_URL: &str = "https://api.chess.com/pub/player";
@@ -42,7 +42,10 @@ pub fn clean_username(username: &str) -> Result<String, AppError> {
 }
 
 /// Profile of the player: player id and subscription date.
-pub async fn fetch_player_profile(client: &reqwest::Client, username: &str) -> Result<PlayerProfile, AppError> {
+pub async fn fetch_player_profile(
+    client: &reqwest::Client,
+    username: &str,
+) -> Result<PlayerProfile, AppError> {
     let profile_response = get_json(client, &format!("{BASE_URL}/{username}")).await?;
     parse_player_profile(&profile_response)
 }
@@ -54,7 +57,11 @@ pub async fn fetch_player_games(
     year: i32,
     month: u32,
 ) -> Result<Vec<ParsedGame>, AppError> {
-    let games_response = get_json(client, &format!("{BASE_URL}/{username}/games/{year}/{month:02}")).await?;
+    let games_response = get_json(
+        client,
+        &format!("{BASE_URL}/{username}/games/{year}/{month:02}"),
+    )
+    .await?;
     Ok(parse_games(&games_response, username))
 }
 

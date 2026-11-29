@@ -124,7 +124,8 @@ impl Serialize for SyncStatus {
 impl<'de> Deserialize<'de> for SyncStatus {
     fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = i64::deserialize(deserializer)?;
-        Self::from_value(value).ok_or_else(|| serde::de::Error::custom(format!("{value} is not a SyncStatus value")))
+        Self::from_value(value)
+            .ok_or_else(|| serde::de::Error::custom(format!("{value} is not a SyncStatus value")))
     }
 }
 

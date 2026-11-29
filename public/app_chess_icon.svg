@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <clipPath id="tile"><rect x="64" y="64" width="896" height="896" rx="200"/></clipPath>
+    <pattern id="board" x="64" y="64" width="224" height="224" patternUnits="userSpaceOnUse">
+      <rect width="224" height="224" fill="#eeeed2"/>
+      <rect x="112" width="112" height="112" fill="#769656"/>
+      <rect y="112" width="112" height="112" fill="#769656"/>
+    </pattern>
+    <radialGradient id="vignette" cx="50%" cy="45%" r="65%">
+      <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.45"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" x2="1">
+      <stop offset="0" stop-color="#5b636b"/>
+      <stop offset="0.28" stop-color="#c9d0d6"/>
+      <stop offset="0.45" stop-color="#f4f6f8"/>
+      <stop offset="0.7" stop-color="#9aa3ab"/>
+      <stop offset="1" stop-color="#4a5158"/>
+    </linearGradient>
+    <linearGradient id="metalDark" x1="0" x2="1">
+      <stop offset="0" stop-color="#3c4248"/>
+      <stop offset="0.4" stop-color="#a7b0b8"/>
+      <stop offset="1" stop-color="#30353a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#b6ff5c" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#b6ff5c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- board tile -->
+  <g clip-path="url(#tile)">
+    <rect x="64" y="64" width="896" height="896" fill="url(#board)"/>
+    <rect x="64" y="64" width="896" height="896" fill="url(#vignette)"/>
+  </g>
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="none" stroke="#2c3a22" stroke-width="10" opacity="0.6"/>
+
+  <!-- shadow -->
+  <ellipse cx="530" cy="868" rx="250" ry="38" fill="#000" opacity="0.35"/>
+
+  <g stroke="#1e2226" stroke-width="12" stroke-linejoin="round">
+    <!-- base (pawn-style foot) -->
+    <path d="M292 860 Q292 812 340 806 L684 806 Q732 812 732 860 Z" fill="url(#metalDark)"/>
+    <path d="M332 806 Q336 772 372 768 L652 768 Q688 772 692 806 Z" fill="url(#metal)"/>
+
+    <!-- can body -->
+    <path d="M352 470 L672 470 L644 768 L380 768 Z" fill="url(#metal)"/>
+    <!-- ribs -->
+    <g stroke-width="9" opacity="0.55" fill="none">
+      <path d="M412 500 L424 740"/>
+      <path d="M467 500 L471 740"/>
+      <path d="M512 500 L512 740"/>
+      <path d="M557 500 L553 740"/>
+      <path d="M612 500 L600 740"/>
+    </g>
+    <!-- rim -->
+    <rect x="330" y="440" width="364" height="44" rx="16" fill="url(#metalDark)"/>
+  </g>
+
+  <!-- trash spilling out under the open lid -->
+  <g stroke="#1e2226" stroke-width="10" stroke-linejoin="round">
+    <!-- banana peel -->
+    <path d="M560 446 Q560 380 600 350 Q596 400 612 446 Z" fill="#f5d33b"/>
+    <path d="M560 446 Q540 400 548 360 Q566 404 580 446 Z" fill="#e8bd22"/>
+    <!-- crumpled paper -->
+    <path d="M350 446 L360 372 L398 388 L414 340 L452 370 L478 352 L492 446 Z" fill="#f2efe6"/>
+    <path d="M378 402 L404 414 M430 376 L446 410 M462 392 L470 420" stroke-width="6" fill="none" opacity="0.45"/>
+    <!-- fish bone -->
+    <g fill="none" stroke-width="9" stroke-linecap="round">
+      <path d="M470 420 L556 330"/>
+      <path d="M490 398 L476 384 M490 398 L508 404 M508 378 L494 364 M508 378 L526 384 M526 358 L512 344 M526 358 L544 364"/>
+    </g>
+    <path d="M556 330 L572 290 L594 330 Z" fill="#d7dde2"/>
+    <circle cx="468" cy="422" r="13" fill="#d7dde2"/>
+  </g>
+
+  <!-- lid, tilted open, with king's cross handle -->
+  <g transform="rotate(22 700 452)" stroke="#1e2226" stroke-width="12" stroke-linejoin="round">
+    <path d="M326 440 Q330 342 512 330 Q694 342 698 440 Z" fill="url(#metal)"/>
+    <rect x="316" y="426" width="392" height="30" rx="14" fill="url(#metalDark)"/>
+    <!-- cross -->
+    <path d="M492 334 L492 290 L458 290 L458 256 L492 256 L492 222 L532 222 L532 256 L566 256 L566 290 L532 290 L532 334 Z" fill="url(#metal)"/>
+  </g>
+
+  <!-- "still produces" spark -->
+  <circle cx="742" cy="262" r="96" fill="url(#glow)"/>
+  <path d="M742 196 L758 246 L808 262 L758 278 L742 328 L726 278 L676 262 L726 246 Z"
+        fill="#e9ff9e" stroke="#2c3a22" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- stink lines -->
+  <g fill="none" stroke="#3f5a2a" stroke-width="10" stroke-linecap="round" opacity="0.8">
+    <path d="M300 360 q-22 -30 0 -60 q22 -30 0 -60"/>
+    <path d="M250 420 q-18 -24 0 -48 q18 -24 0 -48"/>
+  </g>
+</svg>

@@ -25,7 +25,9 @@ pub struct GameTypeStats {
 pub fn parse_game_type_stats(stats_response: &Value) -> Vec<GameTypeStats> {
     GameType::ALL
         .into_iter()
-        .map(|game_type| build_game_type_stats(game_type, stats_response.get(game_type.stats_key())))
+        .map(|game_type| {
+            build_game_type_stats(game_type, stats_response.get(game_type.stats_key()))
+        })
         .collect()
 }
 

@@ -24,7 +24,11 @@ pub struct PieceStats {
 
 impl From<ColorTotals> for PieceStats {
     fn from(totals: ColorTotals) -> Self {
-        PieceStats { games: totals.games, wins: totals.wins, accuracy: totals.average_accuracy }
+        PieceStats {
+            games: totals.games,
+            wins: totals.wins,
+            accuracy: totals.average_accuracy,
+        }
     }
 }
 
@@ -45,8 +49,16 @@ fn accuracy_of(saved_accuracy: f64) -> Option<f64> {
 fn color_stats_of_row(game_type: GameType, row: &GameTypeStats) -> ColorStats {
     ColorStats {
         game_type: game_type.name().to_string(),
-        white: PieceStats { games: row.white_game, wins: row.white_win, accuracy: accuracy_of(row.white_acc) },
-        black: PieceStats { games: row.black_game, wins: row.black_win, accuracy: accuracy_of(row.black_acc) },
+        white: PieceStats {
+            games: row.white_game,
+            wins: row.white_win,
+            accuracy: accuracy_of(row.white_acc),
+        },
+        black: PieceStats {
+            games: row.black_game,
+            wins: row.black_win,
+            accuracy: accuracy_of(row.black_acc),
+        },
     }
 }
 
@@ -66,7 +78,10 @@ pub fn fetch_color_stats(state: State<'_, AppState>) -> Result<Vec<ColorStats>, 
         if !game_type.is_saved() {
             continue;
         }
-        if let Some(row) = saved_rows.iter().find(|row| row.game_type == game_type.value()) {
+        if let Some(row) = saved_rows
+            .iter()
+            .find(|row| row.game_type == game_type.value())
+        {
             every_game_type.push(color_stats_of_row(game_type, row));
         }
     }

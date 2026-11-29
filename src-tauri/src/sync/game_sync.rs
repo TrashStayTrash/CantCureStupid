@@ -18,12 +18,19 @@ use crate::sync::unknown_openings_log::log_unknown_openings;
 /// With `full_history`, every month since `sub_date` is fetched again: saved games get their accuracy refreshed.
 /// Returns how many new games were saved.
 #[tauri::command]
-pub async fn sync_player_games(full_history: Option<bool>, state: State<'_, AppState>) -> Result<u32, AppError> {
+pub async fn sync_player_games(
+    full_history: Option<bool>,
+    state: State<'_, AppState>,
+) -> Result<u32, AppError> {
     let (username, first_month) = {
         let connection = lock_database(&state)?;
         let settings = read_settings(&connection)?;
         let use_sub_date = full_history.unwrap_or(false) || settings.last_fetch.is_empty();
-        let first_fetch_text = if use_sub_date { &settings.sub_date } else { &settings.last_fetch };
+        let first_fetch_text = if use_sub_date {
+            &settings.sub_date
+        } else {
+            &settings.last_fetch
+        };
         let first_month = year_month_from_text(first_fetch_text)
             .ok_or_else(|| AppError::Validation("subscription date not known yet".into()))?;
         (settings.username, first_month)

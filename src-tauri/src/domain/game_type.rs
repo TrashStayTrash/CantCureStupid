@@ -11,7 +11,12 @@ pub enum GameType {
 }
 
 impl GameType {
-    pub const ALL: [GameType; 4] = [GameType::Rapid, GameType::Blitz, GameType::Delayed, GameType::Challenge];
+    pub const ALL: [GameType; 4] = [
+        GameType::Rapid,
+        GameType::Blitz,
+        GameType::Delayed,
+        GameType::Challenge,
+    ];
 
     /// Name shown in the app tabs.
     pub fn name(self) -> &'static str {

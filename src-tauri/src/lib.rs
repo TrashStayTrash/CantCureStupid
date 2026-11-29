@@ -1,22 +1,25 @@
 // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
 mod api;
-mod helpers;
-mod db;
-mod domain;
-mod error;
-mod parsers;
-mod state;
-mod sync;
-mod enums;
 mod business;
 mod commands;
+mod db;
+mod domain;
+mod enums;
+mod error;
+mod helpers;
 mod models;
+mod parsers;
 mod schema;
+mod state;
+mod sync;
+mod updater;
 pub use state::AppState;
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_opener::init())
+        .manage(updater::pending_update::PendingUpdate::default())
         .setup(|app| state::setup(app))
         .invoke_handler(tauri::generate_handler![
             // sqlite-forge:begin
@@ -51,7 +54,10 @@ pub fn run() {
             sync::game_sync::sync_player_games,
             sync::color_stats::fetch_color_stats,
             sync::daily_results::fetch_daily_results,
-            sync::preferred_opening::fetch_preferred_opening])
+            sync::preferred_opening::fetch_preferred_opening,
+            updater::download_update::download_update,
+            updater::install_update::install_update_and_restart
+        ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }

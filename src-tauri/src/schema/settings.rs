@@ -18,8 +18,7 @@ pub const CREATE_TABLE: &str = r#"CREATE TABLE IF NOT EXISTS "settings" (
 );"#;
 
 /// Secondary indexes (search speed) and the natural key (uniqueness).
-pub const INDEXES: &[&str] = &[
-];
+pub const INDEXES: &[&str] = &[];
 
 pub fn create_table(conn: &Connection) -> rusqlite::Result<()> {
     conn.execute_batch(CREATE_TABLE)?;

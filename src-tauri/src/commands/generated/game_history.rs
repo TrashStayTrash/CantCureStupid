@@ -5,12 +5,12 @@ use std::sync::MutexGuard;
 use rusqlite::Connection;
 use tauri::State;
 
+use crate::AppState;
 use crate::business::game_history as logic;
 use crate::error::AppError;
 use crate::models::entity::Entity;
 #[allow(unused_imports)]
 use crate::models::game_history::{GameHistory, GameHistoryDto, GameHistoryInput};
-use crate::AppState;
 
 fn db<'a>(state: &'a State<'_, AppState>) -> Result<MutexGuard<'a, Connection>, AppError> {
     state
@@ -21,7 +21,10 @@ fn db<'a>(state: &'a State<'_, AppState>) -> Result<MutexGuard<'a, Connection>, 
 
 /// One row (entity) by id, or null.
 #[tauri::command]
-pub fn game_history_get(id: i64, state: State<'_, AppState>) -> Result<Option<GameHistory>, AppError> {
+pub fn game_history_get(
+    id: i64,
+    state: State<'_, AppState>,
+) -> Result<Option<GameHistory>, AppError> {
     logic::get_by_id(&*db(&state)?, id)
 }
 
@@ -33,7 +36,10 @@ pub fn game_history_list(state: State<'_, AppState>) -> Result<Vec<GameHistory>,
 
 /// One row as a DTO (with its left-join values), or null.
 #[tauri::command]
-pub fn game_history_get_dto(id: i64, state: State<'_, AppState>) -> Result<Option<GameHistoryDto>, AppError> {
+pub fn game_history_get_dto(
+    id: i64,
+    state: State<'_, AppState>,
+) -> Result<Option<GameHistoryDto>, AppError> {
     logic::get_dto_by_id(&*db(&state)?, id)
 }
 
@@ -45,19 +51,32 @@ pub fn game_history_list_dtos(state: State<'_, AppState>) -> Result<Vec<GameHist
 
 /// Keeps the rows whose text fields contain `query` (case-insensitive), in their original order.
 #[tauri::command]
-pub fn game_history_search(query: String, state: State<'_, AppState>) -> Result<Vec<GameHistoryDto>, AppError> {
-    logic::list_dtos(&*db(&state)?).map(|mut rows| { rows.retain(|row| row.matches_text(&query)); rows })
+pub fn game_history_search(
+    query: String,
+    state: State<'_, AppState>,
+) -> Result<Vec<GameHistoryDto>, AppError> {
+    logic::list_dtos(&*db(&state)?).map(|mut rows| {
+        rows.retain(|row| row.matches_text(&query));
+        rows
+    })
 }
 
 /// INSERT (transaction); returns the new row.
 #[tauri::command]
-pub fn game_history_create(input: GameHistoryInput, state: State<'_, AppState>) -> Result<GameHistory, AppError> {
+pub fn game_history_create(
+    input: GameHistoryInput,
+    state: State<'_, AppState>,
+) -> Result<GameHistory, AppError> {
     logic::create(&mut *db(&state)?, &input)
 }
 
 /// UPDATE (transaction); returns the updated row.
 #[tauri::command]
-pub fn game_history_update(id: i64, input: GameHistoryInput, state: State<'_, AppState>) -> Result<GameHistory, AppError> {
+pub fn game_history_update(
+    id: i64,
+    input: GameHistoryInput,
+    state: State<'_, AppState>,
+) -> Result<GameHistory, AppError> {
     logic::update(&mut *db(&state)?, id, &input)
 }
 
@@ -69,6 +88,10 @@ pub fn game_history_delete(id: i64, state: State<'_, AppState>) -> Result<(), Ap
 
 /// Lookup by the natural key (game_type + game_id), or null.
 #[tauri::command]
-pub fn game_history_get_by_game_type_and_game_id(game_type: i64, game_id: i64, state: State<'_, AppState>) -> Result<Option<GameHistory>, AppError> {
+pub fn game_history_get_by_game_type_and_game_id(
+    game_type: i64,
+    game_id: i64,
+    state: State<'_, AppState>,
+) -> Result<Option<GameHistory>, AppError> {
     logic::get_by_game_type_and_game_id(&*db(&state)?, game_type, game_id)
 }

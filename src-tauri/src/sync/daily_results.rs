@@ -21,7 +21,7 @@ pub struct DailyResult {
 }
 
 /// Saved game types of a game type name (`Rapid`...) or of every game type (`All`). `Challenge` has none.
-fn saved_game_types_of_name(game_type_name: &str) -> Result<Vec<GameType>, AppError> {
+pub fn saved_game_types_of_name(game_type_name: &str) -> Result<Vec<GameType>, AppError> {
     if game_type_name == ALL_GAME_TYPES {
         return Ok(GameType::SAVED.to_vec());
     }

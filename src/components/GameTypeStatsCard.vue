@@ -1,21 +1,22 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import type { ColorStats, GameType, GameTypeStats, StatsPeriod } from "../types/chess";
+import type { ColorStats, GameTypeStats, StatsPeriod, StatsTab } from "../types/chess";
 import { winPercentageOf } from "../helpers/colorStats";
 import { winRateOf } from "../helpers/gameTypeStats";
+import { OPENING_TAB } from "../helpers/chessFormat";
 import GameTypeFilters from "./GameTypeFilters.vue";
 import WinRateRow from "./WinRateRow.vue";
 import PieceStatTile from "./PieceStatTile.vue";
 
 const props = defineProps<{
-  gameType: GameType;
+  gameType: StatsTab;
   period: StatsPeriod;
   stats: GameTypeStats | null;
   colorStats: ColorStats;
 }>();
 
 defineEmits<{
-  "update:gameType": [value: GameType];
+  "update:gameType": [value: StatsTab];
   "update:period": [value: StatsPeriod];
 }>();
 
@@ -34,7 +35,7 @@ const winRate = computed(() => winRateOf(props.stats));
       @update:period="$emit('update:period', $event)"
     />
     <!-- Win, Null, Lost, white and black stay in one row and shrink with the window. -->
-    <div class="d-flex flex-nowrap align-center justify-center ga-3 flex-grow-1">
+    <div v-if="gameType !== OPENING_TAB" class="d-flex flex-nowrap align-center justify-center ga-3 flex-grow-1">
       <WinRateRow :win-rate="winRate" />
       <div class="d-flex flex-nowrap justify-center ga-3">
         <PieceStatTile

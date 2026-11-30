@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import type { GameType, StatsPeriod } from "../types/chess";
-import { GAME_TYPES, STATS_PERIODS, formatNumber } from "../helpers/chessFormat";
+import type { StatsPeriod, StatsTab } from "../types/chess";
+import { GAME_TYPES, OPENING_TAB, STATS_PERIODS, formatNumber } from "../helpers/chessFormat";
 
 defineProps<{
-  gameType: GameType;
+  gameType: StatsTab;
   period: StatsPeriod;
   bestMmr: number | null;
   currentMmr: number | null;
 }>();
 
 defineEmits<{
-  "update:gameType": [value: GameType];
+  "update:gameType": [value: StatsTab];
   "update:period": [value: StatsPeriod];
 }>();
 </script>
@@ -20,12 +20,13 @@ defineEmits<{
     <v-tabs
       :model-value="gameType"
       color="on-background"
-      @update:model-value="$emit('update:gameType', $event as GameType)"
+      @update:model-value="$emit('update:gameType', $event as StatsTab)"
     >
       <v-tab v-for="type in GAME_TYPES" :key="type" :value="type">{{ type }}</v-tab>
+      <v-tab :value="OPENING_TAB">{{ OPENING_TAB }}</v-tab>
     </v-tabs>
 
-    <v-select
+    <v-select v-if="gameType !== OPENING_TAB"
       :model-value="period"
       :items="STATS_PERIODS"
       variant="outlined"
@@ -33,7 +34,7 @@ defineEmits<{
       @update:model-value="$emit('update:period', $event as StatsPeriod)"
     />
 
-    <div class="d-flex ga-6">
+    <div v-if="gameType !== OPENING_TAB" class="d-flex ga-6">
       <div class="d-flex flex-column align-center">
         <span>Best MMR</span>
         <span class="font-weight-bold">{{ formatNumber(bestMmr) }}</span>

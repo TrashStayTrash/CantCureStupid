@@ -11,6 +11,7 @@ mod models;
 mod parsers;
 mod schema;
 mod state;
+mod stats;
 mod sync;
 mod updater;
 pub use state::AppState;
@@ -56,6 +57,8 @@ pub fn run() {
             sync::color_stats::fetch_color_stats,
             sync::daily_results::fetch_daily_results,
             sync::preferred_opening::fetch_preferred_opening,
+            stats::opening_counts::fetch_opening_counts,
+            stats::period_games::fetch_period_games,
             updater::check_update::check_for_update,
             updater::download_update::download_update,
             updater::cancel_update_download::cancel_update_download,

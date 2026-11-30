@@ -44,7 +44,7 @@ function totalsByKey(dailyResults: DailyResult[], keyLength: number): Map<string
 
 /** One result per slot; a slot without game stays at zero so the gaps remain visible. */
 function resultsOfSlots(slots: PeriodSlot[], totals: Map<string, ResultTotals>): PeriodResult[] {
-  return slots.map(({ key, label }) => ({ periodLabel: label, wins: 0, losses: 0, ...totals.get(key) }));
+  return slots.map(({ key, label }) => ({ periodKey: key, periodLabel: label, wins: 0, losses: 0, ...totals.get(key) }));
 }
 
 function daySlots(firstDay: Date, dayCount: number): PeriodSlot[] {

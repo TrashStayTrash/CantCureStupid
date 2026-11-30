@@ -1,5 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
-import type { ColorStats, DailyResult, GameTypeStats, PreferredOpening } from "../types/chess";
+import type { ColorStats, DailyResult, GameTypeStats, OpeningCount, PeriodGame, PreferredOpening } from "../types/chess";
 
 /** Stats of every game type (Rapid, Blitz, Delayed, Challenge) of a Chess.com player. */
 export function fetchPlayerStats(username: string): Promise<GameTypeStats[]> {
@@ -32,4 +32,14 @@ export function fetchPreferredOpening(): Promise<PreferredOpening | null> {
 /** Wins and losses per day of a game type (or `All`), read from the local tables, oldest day first. */
 export function fetchDailyResults(gameType: string): Promise<DailyResult[]> {
   return invoke("fetch_daily_results", { gameType });
+}
+
+/** Every known opening with the number of saved games that used it, read from the local tables. */
+export function fetchOpeningCounts(): Promise<OpeningCount[]> {
+  return invoke("fetch_opening_counts");
+}
+
+/** Games of a game type (or `All`) played during a day, month or year (`YYYY-MM-DD`, `YYYY-MM`, `YYYY`), oldest first. */
+export function fetchPeriodGames(gameType: string, periodKey: string): Promise<PeriodGame[]> {
+  return invoke("fetch_period_games", { gameType, periodKey });
 }

@@ -17,6 +17,12 @@ export interface PreferredOpening {
   games: number;
 }
 
+/** Mirrors `OpeningCount` in src-tauri/src/stats/opening_counts.rs. */
+export interface OpeningCount {
+  slug: string;
+  games: number;
+}
+
 /** Mirrors `GameTypeStats` in src-tauri/src/parsers/player_stats.rs. */
 export interface GameTypeStats {
   gameType: GameType;
@@ -48,10 +54,15 @@ export interface ColorStats {
 
 /** Wins and losses of one day (or week/month depending on the selected period). */
 export interface PeriodResult {
+  /** Day (`YYYY-MM-DD`), month (`YYYY-MM`) or year (`YYYY`) of the bar: what the games of the bar are found with. */
+  periodKey: string;
   periodLabel: string;
   wins: number;
   losses: number;
 }
+
+/** Tab of the game type card: a game type, or the openings grid. */
+export type StatsTab = GameType | "Opening";
 
 export type GameType = "Rapid" | "Blitz" | "Delayed" | "Challenge";
 export type StatsPeriod = "Week" | "Month" | "Year";
@@ -61,4 +72,12 @@ export interface DailyResult {
   date: string;
   wins: number;
   losses: number;
+}
+
+/** Mirrors `PeriodGame` in src-tauri/src/stats/period_games.rs: one saved game of a chart bar. */
+export interface PeriodGame {
+  date: string;
+  white: boolean;
+  win: boolean;
+  openingSlug: string | null;
 }

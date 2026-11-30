@@ -13,6 +13,8 @@ const props = defineProps<{
 }>();
 
 /** Week only: show every day of the current month instead of the current week. */
+defineEmits<{ selectPeriod: [result: PeriodResult] }>();
+
 const showWholeMonth = defineModel<boolean>("showWholeMonth", { default: false });
 
 const chartOption = computed(() => resultsChartOption(props.results));
@@ -30,7 +32,13 @@ const chartOption = computed(() => resultsChartOption(props.results));
       <v-progress-circular v-if="loading" indeterminate class="ma-auto" />
       <v-alert v-else-if="errorMessage" type="error" class="ma-auto">{{ errorMessage }}</v-alert>
       <span v-else-if="results.length === 0" class="ma-auto">No games to display</span>
-      <v-chart v-else class="chart-canvas" :option="chartOption" autoresize />
+      <v-chart
+        v-else
+        class="chart-canvas"
+        :option="chartOption"
+        autoresize
+        @click="(bar: { dataIndex: number }) => $emit('selectPeriod', results[bar.dataIndex])"
+      />
     </v-card>
   </section>
 </template>
@@ -50,6 +58,7 @@ const chartOption = computed(() => resultsChartOption(props.results));
 }
 
 .chart-canvas {
+  cursor: pointer;
   /* Fills the card (which sets the size: grows with the window, min 260px) whatever its own content size. */
   position: absolute;
   inset: 12px;

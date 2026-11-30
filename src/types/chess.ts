@@ -21,6 +21,8 @@ export interface PreferredOpening {
 export interface OpeningCount {
   slug: string;
   games: number;
+  wins: number;
+  losses: number;
 }
 
 /** Mirrors `GameTypeStats` in src-tauri/src/parsers/player_stats.rs. */

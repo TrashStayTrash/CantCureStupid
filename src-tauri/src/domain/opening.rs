@@ -38,6 +38,7 @@ pub enum Opening {
     CaroKannDefenseTartakowerVariation = 18,
     CaroKannDefenseTwoKnightsAttack = 19,
     CenterGame = 20,
+    CenterGameAcceptedNormalVariation = 116,
     ClosedSicilianDefenseTraditionalLine = 108,
     ColleSystem = 21,
     EnglishDefense = 22,
@@ -136,7 +137,7 @@ pub enum Opening {
 
 impl Opening {
     /// Every member, in declaration order.
-    pub const ALL: [Opening; 116] = [
+    pub const ALL: [Opening; 117] = [
         Opening::Undefined,
         Opening::AlekhinesDefense,
         Opening::AlekhinesDefenseMaroczyVariation,
@@ -159,6 +160,7 @@ impl Opening {
         Opening::CaroKannDefenseTartakowerVariation,
         Opening::CaroKannDefenseTwoKnightsAttack,
         Opening::CenterGame,
+        Opening::CenterGameAcceptedNormalVariation,
         Opening::ClosedSicilianDefenseTraditionalLine,
         Opening::ColleSystem,
         Opening::EnglishDefense,
@@ -297,6 +299,7 @@ impl Opening {
             Opening::CaroKannDefenseTartakowerVariation => "CaroKannDefenseTartakowerVariation",
             Opening::CaroKannDefenseTwoKnightsAttack => "CaroKannDefenseTwoKnightsAttack",
             Opening::CenterGame => "CenterGame",
+            Opening::CenterGameAcceptedNormalVariation => "CenterGameAcceptedNormalVariation",
             Opening::ClosedSicilianDefenseTraditionalLine => "ClosedSicilianDefenseTraditionalLine",
             Opening::ColleSystem => "ColleSystem",
             Opening::EnglishDefense => "EnglishDefense",
@@ -453,6 +456,7 @@ impl Opening {
             Opening::CaroKannDefenseTartakowerVariation => "Caro-Kann-Defense-Tartakower-Variation",
             Opening::CaroKannDefenseTwoKnightsAttack => "Caro-Kann-Defense-Two-Knights-Attack",
             Opening::CenterGame => "Center-Game",
+            Opening::CenterGameAcceptedNormalVariation => "Center-Game-Accepted-Normal-Variation",
             Opening::ClosedSicilianDefenseTraditionalLine => {
                 "Closed-Sicilian-Defense-Traditional-Line"
             }

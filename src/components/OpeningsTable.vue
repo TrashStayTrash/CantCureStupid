@@ -10,10 +10,12 @@ const props = defineProps<{
 const headers = [
   { title: "Opening", key: "name", sortable: true },
   { title: "Games", key: "games", sortable: true, align: "start" as const },
+  { title: "Win", key: "wins", sortable: true, align: "start" as const },
+  { title: "Lost", key: "losses", sortable: true, align: "start" as const },
 ];
 
 const rows = computed(() =>
-  props.openings.map((opening) => ({ name: openingNameOf(opening.slug), games: opening.games })),
+  props.openings.map((opening) => ({ name: openingNameOf(opening.slug), games: opening.games, wins: opening.wins, losses: opening.losses })),
 );
 </script>
 
